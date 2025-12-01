@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UV Index Analyzer | Laju Perubahan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="weather-background">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="ray ray-1"></div>
+        <div class="ray ray-2"></div>
+        <div class="ray ray-3"></div>
+        <div class="ray ray-4"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">☀️</div>
+                <h1>UV Index Analyzer</h1>
+            </div>
+            <p class="subtitle">Hitung Laju Perubahan UV Index Secara Real-Time</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section glassmorphism">
+                <h2>📊 Input Data UV Index</h2>
+                <div class="input-group">
+                    <label for="timeInput">Waktu (HH:MM):</label>
+                    <input type="time" id="timeInput" class="futuristic-input">
+                </div>
+                <div class="input-group">
+                    <label for="uvInput">UV Index:</label>
+                    <input type="number" id="uvInput" step="0.1" min="0" max="15" 
+                           placeholder="Masukkan nilai UV (0-15)" class="futuristic-input">
+                </div>
+                <div class="button-group">
+                    <button id="addDataBtn" class="futuristic-btn primary">
+                        ➕ Tambah Data
+                    </button>
+                    <button id="clearDataBtn" class="futuristic-btn secondary">
+                        🗑️ Hapus Semua
+                    </button>
+                </div>
+            </section>
+
+            <section class="data-section glassmorphism">
+                <h2>📋 Data Terkumpul</h2>
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Waktu</th>
+                                <th>UV Index</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="results-section glassmorphism">
+                <h2>📈 Hasil Perhitungan Laju Perubahan</h2>
+                <div id="resultsContainer" class="results-container">
+                    <div class="no-data">
+                        <div class="no-data-icon">📊</div>
+                        <p>Tambahkan minimal 2 data untuk melihat hasil perhitungan</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chart-section glassmorphism">
+                <h2>📊 Grafik UV Index & Laju Perubahan</h2>
+                <div class="chart-container">
+                    <canvas id="uvChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>🔬 Mini Riset UV Index dengan Konsep Turunan Matematika</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
